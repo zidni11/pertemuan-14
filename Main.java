@@ -174,7 +174,8 @@ public class Main {
         System.out.println();
     }
 
-    private static void ujiRiwayatTransaksi(int nomor) throws IOException, ClassNotFoundException {
+    private static void ujiRiwayatTransaksi(int nomor)
+            throws IOException, ClassNotFoundException, TransaksiTidakValidException {
         cetakSubJudul(nomor, "Riwayat Transaksi (Serializable)");
         Path berkas = Files.createTempFile("riwayat-transaksi-", ".ser");
         Path berkasTidakAda = berkas.resolveSibling("riwayat-tidak-ada.ser");
@@ -192,7 +193,7 @@ public class Main {
             System.out.println("  Dimuat kembali        : " + hasil.size() + " transaksi");
             for (int i = 0; i < hasil.size(); i++) {
                 Pembayaran p = hasil.get(i);
-                System.out.println("    " + (i + 1) + ". " + p.getNomor() + " | "
+                System.out.println("  " + (i + 1) + ". " + p.getNomor() + " | "
                         + p.getClass().getSimpleName() + " | "
                         + Pembayaran.formatRupiah(p.hitungTotalBayar()));
             }

@@ -34,8 +34,10 @@ public class RiwayatTransaksi {
      *
      * @param daftarTransaksi daftar transaksi yang akan disimpan
      * @throws IOException jika terjadi kegagalan penulisan berkas
+     * @throws TransaksiTidakValidException jika ada transaksi yang tidak valid
      */
-    public void simpan(List<Pembayaran> daftarTransaksi) throws IOException {
+    public void simpan(List<Pembayaran> daftarTransaksi)
+            throws IOException, TransaksiTidakValidException {
         if (daftarTransaksi == null) {
             throw new IllegalArgumentException(PESAN_DAFTAR_NULL);
         }
@@ -45,6 +47,7 @@ public class RiwayatTransaksi {
             if (transaksi == null) {
                 throw new IllegalArgumentException(PESAN_TRANSAKSI_NULL);
             }
+            transaksi.validasiTransaksi();
             salinan.add(transaksi);
         }
 
